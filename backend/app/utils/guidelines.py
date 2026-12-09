@@ -1,0 +1,48 @@
+"""Mock WHO / MedlinePlus-style guideline snippets used to seed the RAG index (synthetic)."""
+
+_KEYS = ("id", "disease", "source", "age_min", "age_max", "gender", "text")
+
+_RAW: list[tuple] = [
+    ("cold-child", "Common Cold", "MedlinePlus (mock)", 0, 17, "any",
+     "Children usually recover from a cold in 7-10 days with rest and fluids. Saline nose drops and a cool-mist humidifier can help. Avoid cough and cold medicines in young children. See a doctor if fever lasts more than 3 days or breathing looks laboured."),
+    ("cold-adult", "Common Cold", "MedlinePlus (mock)", 18, 120, "any",
+     "Most adult colds clear within a week. Rest, drink plenty of fluids and gargle warm salt water for a sore throat. Antibiotics do not treat colds. Seek care if symptoms last over 10 days or worsen after improving."),
+    ("flu-adult", "Influenza", "WHO (mock)", 18, 64, "any",
+     "Rest, drink fluids and monitor your temperature. Stay home to avoid spreading the virus. Seek care early for shortness of breath, chest pain, confusion or a persistent high fever. Yearly vaccination lowers risk."),
+    ("flu-senior", "Influenza", "WHO (mock)", 65, 120, "any",
+     "Adults aged 65 and over face a higher risk of flu complications. Contact a doctor promptly when symptoms start, because antiviral treatment works best early. Seek urgent care for breathing difficulty or confusion."),
+    ("asthma-any", "Asthma Exacerbation", "WHO (mock)", 0, 120, "any",
+     "Follow your personal asthma action plan, keep your reliever inhaler within reach and avoid triggers such as smoke, dust and cold air. Seek urgent care if breathlessness is severe, you cannot speak full sentences or the reliever is not helping."),
+    ("asthma-child", "Asthma Exacerbation", "MedlinePlus (mock)", 0, 17, "any",
+     "In children, night cough or wheeze can signal poorly controlled asthma. Caregivers should share the asthma action plan with school and keep reliever medicine accessible. Review control with a doctor regularly."),
+    ("asthma-female", "Asthma Exacerbation", "MedlinePlus (mock)", 18, 49, "female",
+     "Asthma should stay well controlled during pregnancy. Discuss any asthma medicine with your doctor and obstetrician before changing anything."),
+    ("diabetes-adult", "Type 2 Diabetes", "WHO (mock)", 18, 64, "any",
+     "Increased thirst, frequent urination, tiredness and blurred vision can point to high blood sugar. Confirm with a fasting glucose or HbA1c test. A balanced diet, 150 minutes of moderate activity per week and a healthy weight help."),
+    ("diabetes-senior", "Type 2 Diabetes", "MedlinePlus (mock)", 65, 120, "any",
+     "Older adults need individualised sugar targets, careful watching for low blood sugar, daily foot checks and regular eye and kidney screening."),
+    ("diabetes-female", "Type 2 Diabetes", "WHO (mock)", 18, 49, "female",
+     "Women with diabetes who plan a pregnancy should discuss sugar control with a doctor first. Screening for gestational diabetes is recommended during pregnancy."),
+    ("htn-adult", "Hypertension", "WHO (mock)", 18, 64, "any",
+     "Blood pressure that stays at 140/90 mmHg or higher needs medical evaluation. Reduce salt to under 5 g a day, exercise regularly, limit alcohol and avoid tobacco."),
+    ("htn-senior", "Hypertension", "MedlinePlus (mock)", 65, 120, "any",
+     "Older adults benefit from home blood pressure monitoring. Stand up slowly to avoid dizziness and follow the targets set by your doctor."),
+    ("htn-female", "Hypertension", "WHO (mock)", 18, 49, "female",
+     "Report any rise in blood pressure during pregnancy right away. Some hormonal contraceptives can raise blood pressure, so review them with your doctor."),
+    ("gastro-adult", "Gastroenteritis", "WHO (mock)", 18, 120, "any",
+     "Take small frequent sips of oral rehydration solution and eat bland foods as tolerated. Seek care for blood in stool, signs of dehydration such as very dry mouth or little urine, a high fever or symptoms beyond 3 days."),
+    ("gastro-child", "Gastroenteritis", "WHO (mock)", 0, 17, "any",
+     "Keep feeding children and give oral rehydration solution. Watch for dehydration such as sunken eyes, lethargy or no urine for 8 hours. Ask a doctor about zinc supplementation for diarrhoea."),
+    ("migraine-any", "Migraine", "MedlinePlus (mock)", 0, 120, "any",
+     "Rest in a quiet, dark room and stay hydrated. Keep a headache diary of triggers such as poor sleep, skipped meals and certain foods. Seek urgent care for a sudden severe headache or any weakness, speech or vision change."),
+    ("migraine-female", "Migraine", "MedlinePlus (mock)", 18, 49, "female",
+     "Migraine can follow hormonal changes. Note whether attacks line up with your menstrual cycle and share the pattern with your doctor."),
+    ("uti-female", "Urinary Tract Infection", "MedlinePlus (mock)", 18, 120, "female",
+     "Drink water and do not delay urination. A urinary infection needs a urine test and often a doctor-prescribed antibiotic, so do not self-medicate. Seek urgent care for fever, back pain or vomiting."),
+    ("uti-male", "Urinary Tract Infection", "MedlinePlus (mock)", 18, 120, "male",
+     "Urinary infections are less common in men and should always be evaluated by a doctor. Drink fluids and seek care promptly if you have fever or pain."),
+    ("general-unclear", "Unclear", "WHO (mock)", 0, 120, "any",
+     "When symptoms are unclear, note when they started, how severe they are and what makes them better or worse. A clinician should evaluate persistent or worsening symptoms."),
+]
+
+GUIDELINES: list[dict] = [dict(zip(_KEYS, row)) for row in _RAW]
