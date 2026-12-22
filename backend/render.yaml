@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: medicare-ai-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        sync: false
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: MEM0_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CHROMA_PATH
+        value: /tmp/chroma
